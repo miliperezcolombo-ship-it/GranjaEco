@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco-Granja: Héroes de la Autosuficiencia</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #e9f5e1;
+        color: #2d462d;
+    }
+
+    header {
+        background: #4caf50;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .screen {
+        display: none;
+        padding: 20px;
+    }
+
+    .active {
+        display: block;
+    }
+
+    .menu button {
+        display: block;
+        width: 80%;
+        margin: 15px auto;
+        padding: 15px;
+        font-size: 20px;
+        border: none;
+        background: #66bb6a;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .menu button:hover {
+        background: #57a75a;
+    }
+
+    .resource-panel {
+        display: flex;
+        justify-content: space-around;
+        margin: 20px 0;
+        padding: 15px;
+        background: #d1e8c8;
+        border-radius: 12px;
+    }
+
+    .resource-box {
+        text-align: center;
+    }
+
+    .section-title {
+        font-size: 24px;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .placeholder-box {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 20px;
+        box-shadow: 0 0 10px #b0c9ab;
+    }
+
+    .btn-back {
+        background: #8bc34a;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .btn-back:hover {
+        background: #7cb342;
+    }
+</style>
+</head>
+<body>
+
+<header>Eco-Granja: Héroes de la Autosuficiencia</header>
+
+<!-- MENÚ PRINCIPAL -->
+<div id="menu" class="screen active menu">
+    <button onclick="openScreen('simulacion')">Simulación de la Granja</button>
+    <button onclick="openScreen('puzles')">Puzle de Recursos</button>
+    <button onclick="openScreen('heroe')">Modo Héroe</button>
+</div>
+
+<!-- SIMULACIÓN -->
+<div id="simulacion" class="screen">
+    <button class="btn-back" onclick="openScreen('menu')">⬅ Volver</button>
+
+    <h2 class="section-title">Simulación de la Eco-Granja</h2>
+
+    <div class="resource-panel">
+        <div class="resource-box">
+            <h3>Energía Neta</h3>
+            <p id="energia">120 kWh</p>
+        </div>
+        <div class="resource-box">
+            <h3>Salud del Suelo</h3>
+            <p id="suelo">87%</p>
+        </div>
+        <div class="resource-box">
+            <h3>Rendimiento</h3>
+            <p id="rendimiento">72%</p>
+        </div>
+        <div class="resource-box">
+            <h3>PIE</h3>
+            <p id="pie">35</p>
+        </div>
+    </div>
+
+    <div class="placeholder-box">
+        <h3>Acciones (Demo)</h3>
+        <button onclick="mejorarSuelo()">Aplicar Compost Orgánico (+SS)</button><br><br>
+        <button onclick="producirEnergia()">Expandir Paneles Solares (+Energía)</button><br><br>
+        <button onclick="gastarPIE()">Comprar Semillas Raras (-PIE)</button>
+    </div>
+</div>
+
+<!-- PUZLES -->
+<div id="puzles" class="screen">
+    <button class="btn-back" onclick="openScreen('menu')">⬅ Volver</button>
+    <h2 class="section-title">Puzles de Flujo de Recursos</h2>
+
+    <div class="placeholder-box">
+        <p><strong>Tablero Placeholder:</strong> Aquí iría el puzle de conexión de riego, energía o biogás.</p>
+    </div>
+</div>
+
+<!-- MODO HÉROE -->
+<div id="heroe" class="screen">
+    <button class="btn-back" onclick="openScreen('menu')">⬅ Volver</button>
+    <h2 class="section-title">Modo Héroe del Agricultor</h2>
+
+    <div class="placeholder-box">
+        <h3>Dilema Narrativo (Ejemplo)</h3>
+        <p>Un camión de abono químico llega a bajo costo. ¿Qué decides?</p>
+        <button onclick="eleccionHeroe('organico')">Invertir en compost orgánico</button>
+        <button onclick="eleccionHeroe('quimico')">Usar abono químico</button>
+    </div>
+
+    <div class="placeholder-box">
+        <h3>Trivia (Ejemplo)</h3>
+        <p>¿Qué energía se obtiene del estiércol animal?</p>
+        <button onclick="trivia('correcta')">Biogás</button>
+        <button onclick="trivia('incorrecta')">Carbón Natural</button>
+    </div>
+</div>
+
+<script>
+function openScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// Variables simuladas
+let energia = 120;
+let suelo = 87;
+let rendimiento = 72;
+let pie = 35;
+
+function refresh() {
+    document.getElementById("energia").innerText = energia + " kWh";
+    document.getElementById("suelo").innerText = suelo + "%";
+    document.getElementById("rendimiento").innerText = rendimiento + "%";
+    document.getElementById("pie").innerText = pie;
+}
+
+function mejorarSuelo() {
+    suelo = Math.min(100, suelo + 5);
+    pie += 3;
+    rendimiento += 2;
+    refresh();
+}
+
+function producirEnergia() {
+    energia += 20;
+    pie += 4;
+    refresh();
+}
+
+function gastarPIE() {
+    if (pie >= 10) {
+        pie -= 10;
+        rendimiento += 5;
+        alert("Has comprado semillas raras");
+    } else {
+        alert("No tienes suficiente PIE");
+    }
+    refresh();
+}
+
+function eleccionHeroe(tipo) {
+    if (tipo === "organico") {
+        suelo += 8;
+        pie += 5;
+        alert("Elegiste lo sostenible. SS +8, PIE +5");
+    } else {
+        suelo -= 10;
+        rendimiento += 10;
+        alert("Decisión riesgosa. SS -10, Rend. +10");
+    }
+    refresh();
+}
+
+function trivia(resp) {
+    if (resp === "correcta") {
+        pie += 7;
+        alert("¡Correcto! Ganaste herramientas de puzle (PIE +7).");
+    } else {
+        alert("Incorrecto. Intenta nuevamente.");
+    }
+    refresh();
+}
+</script>
+
+</body>
+</html>
